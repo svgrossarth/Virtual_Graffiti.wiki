@@ -1,3 +1,5 @@
 Virtual Graffiti requires high-accuracy and high-precision to accurately place drawings in the exact spot they were drawn in. After a couple of attempts to get high-accuracy, we settled on using a slightly modified version of [ARKit + CoreLocation](https://github.com/ProjectDent/ARKit-CoreLocation). While still not perfect, this lets us get a location by simply calling `sceneLocationManager.currentLocation`.
 
+Inside the app, drawings are stored as children nodes under a **LocationNode**. Location nodes are children of a **LocationView**, which uses the GPS location stored in the node to place it down in the AR scene. This way, we let ARCL handle node placement.
+
 For more information, check out [https://github.com/ProjectDent/ARKit-CoreLocation](https://github.com/ProjectDent/ARKit-CoreLocation)
