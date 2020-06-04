@@ -18,27 +18,35 @@ SwiftUI Views.
 
 ## ViewRouter
 Handles the main logic for displaying ViewControllers and handling permissions
-* Members
+- Members
 
-`objectWillChange = passthroughSubject<ViewRouter, Never>()`
+`objectWillChange = passthroughSubject<ViewRouter, Never>()`: SwiftUI views to refresh when `permissionStatus` is changed.
 
-`viewController : PermissionsViewController?`
+`viewController : PermissionsViewController?`: Handles transitions.
 
-`initialized : Bool`
+`initialized : Bool`: If initialized, display the view.
 
-`permissionStatus : PermissionStatus`
+`permissionStatus : PermissionStatus`: Determines which SwiftUI view to display.
 
-* `transitionOut()`
-* `permissionsDenied()`
-* `deniedButtonPressed()`
-* `cameraButtonPressed()`
-* `cameraAuthorized()`
-* `locationButtonPressed()`
-* `locationManagerDidChangeAuthorization()`
-* `checkCameraAuthorization() -> Bool`
-* `checkLocationAuthorization() -> Bool`
-* `checkCameraDetermined() -> Bool`
-* `checkLocationDetermined() -> Bool`
+- `transitionOut()`: Call the `viewController` to transition to the next view controller.
+- `permissionsDenied()`: Sets `permissionStatus` to `PermissionStatus.denied`.
+- `deniedButtonPressed()`: Sets `permissionStatus` to `PermissionStatus.notDetermined`.
+- `cameraButtonPressed()`: Requests camera authorization.
+- `cameraAuthorized()`: Transitions out in the edge case where location permission is already determined, otherwise sets `permissionStatus` to `PermissionStatus.cameraAuthorized`.
+- `locationButtonPressed()`: Requests location authorization.
+- `locationManagerDidChangeAuthorization()`: Callback function for when location permission gets changed. Transitions out.
+- `checkCameraAuthorization() -> Bool`: Returns camera is authorized.
+- `checkLocationAuthorization() -> Bool`: Returns location is authorized.
+- `checkCameraDetermined() -> Bool`: Returns camera permission is determined.
+- `checkLocationDetermined() -> Bool`: Returns location permission is determined.
 
 ## PermissionsViewController
 Handles initial setup and transitions.
+
+- Members
+
+`viewRouter : ViewRouter`
+
+- `init?(coder: NSCoder)`: Initializes SwiftUI.
+- `viewWillAppear(_ animated: Bool)`: Initializes the viewRouter and displays the view. If permissions were already determined, instead call `transitionOut()`.
+- `transitionOut()`: Transitions to login if location permissions are enabled, the drawing view otherwise.
