@@ -3,4 +3,4 @@ The login page allows you to login in using an account with Virtual Graffiti, Go
 
 ## ViewController
 This is where all login for the login page is taken care of. This is also used to programmatically change the view of the login page.
-* 'roundButtonCorners()'
+* roundButtonCorners()
