@@ -18,6 +18,27 @@ SwiftUI Views.
 
 ## ViewRouter
 Handles the main logic for displaying ViewControllers and handling permissions
+* Members
+
+`objectWillChange = passthroughSubject<ViewRouter, Never>()`
+
+`viewController : PermissionsViewController?`
+
+`initialized : Bool`
+
+`permissionStatus : PermissionStatus`
+
+* `transitionOut()`
+* `permissionsDenied()`
+* `deniedButtonPressed()`
+* `cameraButtonPressed()`
+* `cameraAuthorized()`
+* `locationButtonPressed()`
+* `locationManagerDidChangeAuthorization()`
+* `checkCameraAuthorization() -> Bool`
+* `checkLocationAuthorization() -> Bool`
+* `checkCameraDetermined() -> Bool`
+* `checkLocationDetermined() -> Bool`
 
 ## PermissionsViewController
 Handles initial setup and transitions.
