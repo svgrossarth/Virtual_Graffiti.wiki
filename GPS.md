@@ -1,1 +1,3 @@
 Virtual Graffiti requires high-accuracy and high-precision to accurately place drawings in the exact spot they were drawn in. After a couple of attempts to get high-accuracy, we settled on using a slightly modified version of [ARKit + CoreLocation](https://github.com/ProjectDent/ARKit-CoreLocation). While still not perfect, this lets us get a location by simply calling `sceneLocationManager.currentLocation`.
+
+For more information, check out [https://github.com/ProjectDent/ARKit-CoreLocation](https://github.com/ProjectDent/ARKit-CoreLocation)
