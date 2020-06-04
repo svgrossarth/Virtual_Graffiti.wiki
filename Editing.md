@@ -1,6 +1,6 @@
 
 # EditState
-### OverView
+### Overview
 This class handles editing of drawings, including erasing stroke,changing pencil color and new features including placing emoji, signing in and signing out.It provides with the User Interface
 
 - `initialize(signoutButton: UIButton, pencilButton: UIButton, menuButton: UIButton, emojiButton: ModeButton, eraseButton: UIButton, distanceSlider : UISlider, distanceLabel : UILabel, drawState : DrawState, refSphere : SCNNode, sceneView : ARSCNView, widthSlider : UISlider, widthLabel : UILabel, userUID: String, undoButton : UIButton, redoButton : UIButton)`: Initialize the EditState, Initialize all buttons needed for editing UI
