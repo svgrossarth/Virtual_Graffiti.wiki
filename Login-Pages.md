@@ -3,6 +3,7 @@ The login page allows you to login in using an account with Virtual Graffiti, Go
 
 ## ViewController
 This view controller is used to programmatically create a customized login page and take care of the the sign in behaviors.
+
 * `roundButtonCorners()`: Rounds the custom buttons for both the Google and Apple sign in buttons.
 * `tapViewToDismissKeyboard()`: Add tap gesture to the view to dismiss keyboard
 * `createSignUpLabel()`: Programmatically creates a label
@@ -20,9 +21,17 @@ This view controller is used to programmatically create a customized login page 
 * `application(_ application: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any])`: Creates an instance of the Google sign in button that handles signing in, specifically used for devices running iOS 9 or higher
 * `application(_ application: UIApplication, open url: URL, sourceApplication: String?, annotation: Any)`: Creates an instance of the Google sign in button that handles signing in
 * `showError(_ message: String)`: Shows user an error
-* `validateFields()`: This functional with either returning nil or return an error message
+* `validateFields()`: This function will either returning nil or return an error message
 * `loginTapped(_ sender: Any)`: Signs the user in using their email and password. The email and password will be authenticated through firebase and will sign the user in if successful, if not an error will be shown to the user.
 * `transitionToHome(userUID: String)`: Transitions to the AR view controller, passing the user's UID from firebase
 
 ## ResetPasswordViewController
+This view controller programmatically customizes the reset password page. This page will send an email to allow you to reset your password.
 
+* `roundButtonCorners()`: Rounds the button in the view controller
+* `tapViewToDismissKeyboard()`: Add tap gesture to the view to dismiss keyboard
+* `createGradientBackground()`: Creates the gradient background for the view controller
+* `validateField()`: This function will either returning nil or return an error message
+* `resetPasswordTapped(_ sender: Any)`: Will send a password reset email. This function returns an error if the email that was given is invalid
+* `transitionToFirstView()`: pops the current view controller to return to the login page
+* `showError(_ message: String)`: Shows user an error
