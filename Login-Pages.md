@@ -10,5 +10,12 @@ This is where all login for the login page is taken care of. This is also used t
 * `createUnderLineText(text: String, button: UIButton)`: Changes the attribute of UIButton
 * `createGradientBackground()`: Creates the gradient background for the view controller
 * `createAppleIDButton()`: Creates the Apple sign in button
-* `startSignInWithAppleFlow()`: This is the sign in logic that Apple sign in button runs when tapped
-* ``
+* `startSignInWithAppleFlow()`: The sign in logic that Apple sign in button runs when tapped
+* `randomNonceString(length: Int = 32)`: Returns a Nonce string
+* `sha256(_ input: String)`: Returns a hash string
+* `authorizationController(controller: ASAuthorizationController, didCompleteWithAuthorization authorization: ASAuthorization)`: When signing in to Apple is complete, this function will run attempting to log in. This function will authenticate the apple id and if successful will authenticate the apple credentials through firebase. If the firebase authentication is successful, the app will allow you to log in.
+* `authorizationController(controller: ASAuthorizationController, didCompleteWithError error: Error)`: This function will run if there was an error signing in with your Apple account
+* `presentationAnchor(for controller: ASAuthorizationController)`: Tells the delegate which window it should present its content
+* `sign(_ signIn: GIDSignIn!, didSignInFor user: GIDGoogleUser!, withError error: Error!)`: Authenticate your Google credentials through firebase to sign in.
+* `application(_ application: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any])`: Creates an instance of the Google sign in button that handles signing in, specifically used for devices running iOS 9 or higher
+* `application(_ application: UIApplication, open url: URL, sourceApplication: String?, annotation: Any)`: Creates an instance of the Google sign in button that handles signing in
