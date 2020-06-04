@@ -2,7 +2,7 @@
 The login page allows you to login in using an account with Virtual Graffiti, Google account, or with Apple Sign In. The view controller allows you to present the sign up view controller and the forgot password view controller.
 
 ## ViewController
-This is where all login for the login page is taken care of. This is also used to programmatically change the view of the login page.
+This view controller is used to programmatically create a customized login page and take care of the the sign in behaviors.
 * `roundButtonCorners()`: Rounds the custom buttons for both the Google and Apple sign in buttons.
 * `tapViewToDismissKeyboard()`: Add tap gesture to the view to dismiss keyboard
 * `createSignUpLabel()`: Programmatically creates a label
@@ -23,3 +23,6 @@ This is where all login for the login page is taken care of. This is also used t
 * `validateFields()`: This functional with either returning nil or return an error message
 * `loginTapped(_ sender: Any)`: Signs the user in using their email and password. The email and password will be authenticated through firebase and will sign the user in if successful, if not an error will be shown to the user.
 * `transitionToHome(userUID: String)`: Transitions to the AR view controller, passing the user's UID from firebase
+
+## ResetPasswordViewController
+
