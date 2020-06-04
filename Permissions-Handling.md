@@ -13,8 +13,11 @@ Used to determine which SwiftUI View to display.
 
 Cases: `cameraAuthorized, denied, notDetermined`
 
-## PermissionsMotherView, CameraDeniedView, RequestingCameraView, RequestingLocationView
-SwiftUI Views.
+## SwiftUI Views
+- **PermissionsMotherView**: Contains the other views.
+- **CameraDeniedView**: Displays when the user denies the camera permission.
+- **RequestingCameraView**: Displays information on what the camera is used for.
+- **RequestingLocationView**: Displays information on what location is used for.
 
 ## ViewRouter
 Handles the main logic for displaying ViewControllers and handling permissions
