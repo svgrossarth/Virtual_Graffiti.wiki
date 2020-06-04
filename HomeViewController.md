@@ -7,8 +7,8 @@ This class initialize the DrawState and EditState. It allows switch between edit
 - `viewDidLoad()`: function initializes the eidtState and DrawState. 
 - `viewDidAppear(_ animated: Bool)`: view is about to be removed from a view hierarchy.
 - `signoutAction(_ sender: Any)`: a button function to either sign in or sign out
-- `signOut()`: sign out user
-- `signIn()`: sign in user. check location permission and authorization with users
+- `signOut()`: function to sign out user
+- `signIn()`: function to sign in user. check location permission and authorization with users
 - `showAppInfo()`: message alert about Virtual Graffiti Functionalities including entering EditState and scanning QRcode
 - `checkLocationPermissions()`: message alert to have the permission to get user's location
 - `uiSetup ()`: setup UI in EditState
